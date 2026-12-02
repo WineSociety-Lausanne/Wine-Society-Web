@@ -171,9 +171,21 @@ export default function EventPage() {
                     <p className="font-display text-xl text-wine-900 mb-2">
                       {locale === "fr" ? "Réserve ta place" : "Reserve your spot"}
                     </p>
-                    {event.price && (
+                    {event.earlyBirdPrice ? (
+                      <div className="mb-3">
+                        <span className="block font-body text-[11px] uppercase tracking-[0.25em] text-gold-600 mb-1">
+                          Early bird
+                        </span>
+                        <p className="font-headline text-3xl text-wine-900">{event.earlyBirdPrice}</p>
+                        {event.price && (
+                          <p className="font-body text-sm text-dark-600 mt-1">
+                            {locale === "fr" ? `puis ${event.price} (tarif normal)` : `then ${event.price} (regular price)`}
+                          </p>
+                        )}
+                      </div>
+                    ) : event.price ? (
                       <p className="font-headline text-3xl text-wine-900 mb-3">{event.price}</p>
-                    )}
+                    ) : null}
                     <p className="font-body text-sm text-dark-600 leading-relaxed mb-5">
                       {locale === "fr"
                         ? "Billets en vente via Eventfrog, paiement sécurisé."

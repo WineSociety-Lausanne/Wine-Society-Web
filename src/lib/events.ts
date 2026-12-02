@@ -27,6 +27,8 @@ export type WineEvent = {
   eventfrogEventId?: string;
   /** Prix du billet affiché sur la page (ex. "15 CHF"). */
   price?: string;
+  /** Prix early bird optionnel (ex. "15 CHF") : affiché en avant, avec `price` comme tarif normal. */
+  earlyBirdPrice?: string;
 
   /** Champs "passés" */
   instagram?: string;
